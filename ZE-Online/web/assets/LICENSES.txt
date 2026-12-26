@@ -1,0 +1,38 @@
+ZE asset acknowledgement
+========================
+The supplied ZIP included CraftPix asset packs. Each included pack contained a Licens.txt or License.txt file pointing to https://craftpix.net/file-licenses/ .
+Please review the current license terms for your intended use (especially commercial release, redistribution, and attribution) before publishing.
+
+craftpix-net-345639-free-dark-elf-queen-avatar-icon-pixel-pack-for-dialogue
+https://craftpix.net/file-licenses/
+
+craftpix-net-248468-free-werewolf-sprite-sheets-pixel-art
+https://craftpix.net/file-licenses/
+
+craftpix-net-424234-free-slime-sprite-sheets-pixel-art
+https://craftpix.net/file-licenses/
+
+craftpix-net-434566-free-robot-pixel-art-sprite-sheets
+https://craftpix.net/file-licenses/
+
+craftpix-781111-free-villagers-sprite-sheets-pixel-art
+https://craftpix.net/file-licenses/
+
+craftpix-net-922426-free-city-trader-character-sprite-sheets-pixel-art
+https://craftpix.net/file-licenses/
+
+craftpix-net-123681-free-samurai-pixel-art-sprite-sheets
+https://craftpix.net/file-licenses/
+
+craftpix-net-453698-free-shinobi-sprites-pixel-art
+https://craftpix.net/file-licenses/
+
+craftpix-net-506778-free-vampire-pixel-art-sprite-sheets
+https://craftpix.net/file-licenses/
+
+craftpix-net-529677-free-wizard-sprite-sheets-pixel-art
+https://craftpix.net/file-licenses/
+
+craftpix-net-803217-free-knight-character-sprites-pixel-art
+https://craftpix.net/file-licenses/
+

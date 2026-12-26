@@ -1,0 +1,19 @@
+{
+  "name": "ze-online-game-server",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "dotenv": "^16.4.7",
+    "ws": "^8.18.0",
+    "web-push": "^3.6.7"
+  }
+}

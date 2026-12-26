@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071421" />
+  <meta name="description" content="ZE — عالم مفتوح، أكشن RPG، ومغامرات جماعية." />
+  <title>ZE — Eldoria Online</title>
+  <link rel="icon" href="./assets/pwa-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main id="app">
+    <section id="auth-screen" class="screen auth-screen">
+      <div class="auth-art"><img src="./assets/ze-logo.jpg" alt="ZE Logo" class="main-logo" />
+        <p class="eyebrow">A WORLD BEYOND THE ORDINARY</p>
+        <h1>مرحبًا بك في <span>ZE</span></h1>
+        <p class="muted lead">ابدأ رحلتك في إلدوريا، اختر بطلك، واجمع الموارد وواجه تحديات العالم.</p>
+        <div class="feature-strip"><span>عالم مفتوح</span><span>أربع فئات</span><span>تصنيف عالمي</span><span>Multiplayer</span></div>
+      </div>
+      <div class="auth-card glass">
+        <div class="tabs"><button class="tab active" data-auth-tab="login">تسجيل الدخول</button><button class="tab" data-auth-tab="signup">إنشاء حساب</button></div>
+        <form id="auth-form">
+          <label for="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" required />
+          <label for="password">كلمة المرور</label><input id="password" type="password" placeholder="••••••••" minlength="8" autocomplete="current-password" required />
+          <button id="auth-submit" class="btn primary full" type="submit">تسجيل الدخول</button>
+          <button id="forgot-password" class="text-button" type="button">نسيت كلمة المرور؟</button>
+        </form>
+        <form id="password-update-form" class="hidden">
+          <label for="new-password">كلمة المرور الجديدة</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required />
+          <button class="btn primary full" type="submit">حفظ كلمة المرور الجديدة</button>
+        </form>
+        <div class="or"><span>أو</span></div>
+        <button id="google-login" class="btn google full"><span class="google-g">G</span> المتابعة باستخدام Google</button>
+        <button id="demo-login" class="btn ghost full">تجربة اللعبة بدون حساب (وضع تجريبي)</button>
+        <p id="auth-message" class="notice" role="status">أضف إعدادات Supabase في ملف web/src/config.js لتفعيل الحسابات والحفظ السحابي.</p>
+        <p class="tiny muted">الوضع التجريبي لا يحفظ التقدم على الإنترنت ولا يدخل التصنيف العالمي.</p>
+      </div>
+    </section>
+
+    <section id="class-screen" class="screen class-screen hidden">
+      <header class="screen-heading"><p class="eyebrow">CHOOSE YOUR DESTINY</p><h1>اختر شخصيتك</h1><p class="muted">كل فئة مرتبطة بشخصية مستقلة، بمظهرها وحركاتها وأسلوب قتالها.</p></header>
+      <div id="class-grid" class="class-grid">
+        <button class="class-card" data-class="wizard"><img src="./assets/portraits/wizard.png" alt="الساحر"><strong>Wizard</strong><span>الساحر · سحر ودعم</span><i>مدى بعيد ومهارات سحرية</i></button>
+        <button class="class-card" data-class="guardian"><img src="./assets/portraits/guardian.png" alt="الحارس"><strong>Guardian</strong><span>الحارس · دفاع وحماية</span><i>درع وتحمل وحماية الفريق</i></button>
+        <button class="class-card" data-class="ninja"><img src="./assets/portraits/ninja.png" alt="النينجا"><strong>Ninja</strong><span>النينجا · سرعة ومناورة</span><i>حركة سريعة وهجمات خاطفة</i></button>
+        <button class="class-card" data-class="samurai"><img src="./assets/pwa-192.png" alt="الساموراي"><strong>Samurai</strong><span>الساموراي · قتال متوازن</span><i>ضربات دقيقة وسيف كاتانا</i></button>
+      </div>
+      <p id="class-message" class="notice"></p>
+      <button id="back-auth" class="btn ghost">العودة</button>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <header class="game-topbar glass">
+        <div class="brand-mini"><img src="./assets/pwa-192.png" alt="ZE"><div><b>ZE</b><small>ELDORIA ONLINE</small></div></div>
+        <div class="top-status"><span id="connection-state" class="status-dot offline">● تجريبي</span><span id="top-player-name">مغامر</span><span id="top-level">LV. 1</span></div>
+        <button id="logout" class="btn small ghost">خروج</button>
+      </header>
+      <div class="game-layout">
+        <section class="world-card glass">
+          <div class="world-heading"><div><span class="eyebrow">STARTING REGION</span><h2>MEADOWVALE <small>— السهول الخضراء</small></h2></div><div class="world-coords" id="world-coords">ELDORIA · 01</div></div>
+          <div class="canvas-wrap"><canvas id="world" width="960" height="560" aria-label="عالم اللعبة"></canvas>
+            <div class="canvas-help"><span>WASD / الأسهم للحركة</span><span>SPACE للهجوم</span></div>
+            <div id="toast" class="toast"></div>
+            <div class="touch-controls" id="touch-controls"><div class="dpad"><button data-touch="up">▲</button><div><button data-touch="left">◀</button><button data-touch="down">▼</button><button data-touch="right">▶</button></div></div><button class="touch-attack" data-touch="attack">⚔ هجوم</button></div>
+          </div>
+          <div class="game-bottom"><div class="xp-info"><div class="xp-label"><span>الخبرة</span><b id="xp-text">0 / 50</b></div><div class="bar"><i id="xp-bar"></i></div></div><div class="world-tip">اقترب من السلايم واضغط SPACE لجمع الخبرة والموارد.</div></div>
+        </section>
+        <aside class="side-panel glass">
+          <div class="player-card"><img id="player-portrait" src="./assets/portraits/wizard.png" alt="الشخصية"><div><b id="player-name">مغامر إلدوريا</b><span id="player-class">Wizard</span><strong id="player-level">LEVEL 1</strong></div></div>
+          <div class="stat-bars"><div><div class="stat-line"><span>الصحة HP</span><b id="hp-text">100 / 100</b></div><div class="bar hp"><i id="hp-bar"></i></div></div><div><div class="stat-line"><span>القوة القتالية</span><b id="power-text">12</b></div></div></div>
+          <div class="quick-actions">
+            <button data-panel="character" class="action-button"><span>✦</span> الشخصية</button>
+            <button data-panel="inventory" class="action-button"><span>▦</span> المخزون</button>
+            <button data-panel="ranking" class="action-button"><span>♛</span> التصنيف العالمي</button>
+            <button data-panel="bosses" class="action-button"><span>⚔</span> الزعماء</button>
+            <button data-panel="world" class="action-button"><span>🗺</span> العالم والممالك</button>
+            <button data-panel="quests" class="action-button"><span>📜</span> المهمات</button>
+            <button data-panel="forge" class="action-button"><span>⚒</span> الحداد والصناعة</button>
+            <button data-panel="market" class="action-button"><span>◈</span> السوق</button>
+            <button data-panel="codex" class="action-button"><span>📚</span> دليل العناصر</button>
+            <button data-panel="notifications" class="action-button"><span>🔔</span> الإشعارات</button>
+            <button data-panel="guilds" class="action-button"><span>⚑</span> النقابات</button>
+            <button data-panel="developer" id="developer-action" class="action-button hidden"><span>♜</span> لوحة المطور</button>
+          </div>
+          <div class="stat-points"><div><b>نقاط التطوير</b><strong id="stat-points">0</strong></div><p>كل مستوى جديد يمنحك نقطة واحدة.</p><div class="stat-list"><div><span>الصحة</span><b id="stat-health">0</b><button data-stat="health_stat" class="plus">+</button></div><div><span>المرونة</span><b id="stat-agility">0</b><button data-stat="agility_stat" class="plus">+</button></div><div><span>القوة</span><b id="stat-power">0</b><button data-stat="power_stat" class="plus">+</button></div><div><span>الحماية</span><b id="stat-protection">0</b><button data-stat="protection_stat" class="plus">+</button></div></div></div>
+          <div class="online-note"><span class="pulse"></span><span id="online-count">وضع اللعب المحلي</span></div>
+        </aside>
+      </div>
+      <div id="modal" class="modal hidden"><div class="modal-card glass"><div class="modal-head"><h3 id="modal-title">الملف</h3><button id="modal-close" class="icon-button">✕</button></div><div id="modal-content"></div></div></div>
+      <footer class="game-footer"><span>ZE · ELDORIA ONLINE</span><span>إصدار محتوى 1.1 · يتطلب ربط خدمات Supabase والخادم</span><span id="footer-user">GUEST</span></footer>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
